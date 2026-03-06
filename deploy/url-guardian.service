@@ -1,0 +1,18 @@
+[Unit]
+Description=URL Guardian Discord Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/url-guardian
+EnvironmentFile=/opt/url-guardian/.env
+ExecStart=/opt/url-guardian/.venv/bin/python /opt/url-guardian/bot.py
+Restart=always
+RestartSec=5
+TimeoutStopSec=20
+KillSignal=SIGINT
+
+[Install]
+WantedBy=multi-user.target
